@@ -1,149 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akshil Shah - Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        .hero-bg {
-            background-image: url('https://placehold.co/1920x1080/dbeafe/4f46e5?text=Building+Dreams');
-            background-size: cover;
-            background-position: center;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Show it Better — Clone</title>
+  <meta name="description" content="Visualize architecture like a pro — clone for demo and GitHub Pages hosting">
+  <style>
+    :root{--accent:#111827;--muted:#6b7280;--bg:#f8fafc}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:var(--bg);color:#0f172a;line-height:1.35}
+    header{background:#fff;border-bottom:1px solid #e6e9ef;position:sticky;top:0;z-index:40}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:700;font-size:18px}
+    .navlinks{display:flex;gap:18px;align-items:center}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+
+    /* Hero */
+    .hero{padding:64px 24px 40px;background:linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)}
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+    .hero h1{font-size:44px;margin:0 0 16px}
+    .hero p{color:var(--muted);margin:0 0 20px}
+    .cta-row{display:flex;gap:12px}
+    .link-ghost{background:transparent;border:1px solid #e6e9ef;padding:10px 14px;border-radius:8px;color:var(--accent);text-decoration:none}
+
+    /* Cards grid */
+    .section{padding:36px 24px}
+    .section h2{margin:0 0 14px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+    .card{background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06);border:1px solid #eef2f6}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+    .price{font-weight:700}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Team */
+    .team-list{display:flex;gap:18px;flex-wrap:wrap}
+    .person{background:#fff;padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center;border:1px solid #f0f3f7}
+    .avatar{width:60px;height:60px;border-radius:8px;object-fit:cover}
+
+    footer{padding:28px 24px;background:#fff;border-top:1px solid #e6e9ef}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero-grid{grid-template-columns:1fr}
+      .navlinks{display:none}
+    }
+  </style>
 </head>
-<body class="bg-gray-100 text-gray-800">
-
-    <!-- Header -->
-    <header class="bg-white shadow-md sticky top-0 z-50">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-indigo-600">Akshil Shah</a>
-            <div class="hidden md:flex space-x-8">
-                <a href="#about" class="text-gray-600 hover:text-indigo-600">About</a>
-                <a href="#projects" class="text-gray-600 hover:text-indigo-600">Projects</a>
-                <a href="#contact" class="text-gray-600 hover:text-indigo-600">Contact</a>
-            </div>
-            <button id="mobile-menu-button" class="md:hidden flex items-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-            </button>
-        </nav>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden">
-            <a href="#about" class="block py-2 px-4 text-sm hover:bg-gray-200">About</a>
-            <a href="#projects" class="block py-2 px-4 text-sm hover:bg-gray-200">Projects</a>
-            <a href="#contact" class="block py-2 px-4 text-sm hover:bg-gray-200">Contact</a>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">Show it Better</div>
+        <div class="navlinks">
+          <a href="#work">Work</a>
+          <a href="#resources">Resources</a>
+          <a href="#videos">Videos</a>
+          <a href="#courses">Courses</a>
+          <a class="btn" href="#contact">Get in touch</a>
         </div>
-    </header>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="hero-bg text-white">
-        <div class="container mx-auto px-6 py-32 text-center bg-black bg-opacity-50 rounded-lg">
-            <h1 class="text-5xl font-bold mb-4">Akshil Shah</h1>
-            <p class="text-2xl mb-8">B.Tech in Civil Engineering | BIM Specialist</p>
-            <a href="#projects" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">View My Work</a>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Visualize Architecture<br>like a Pro.</h1>
+          <p class="muted">Free videos, downloadable resources and in-depth courses that teach architectural representation, rendering and diagramming.</p>
+          <div class="cta-row">
+            <a class="btn" href="#videos">Watch our Videos</a>
+            <a class="link-ghost" href="#resources">Download our Resources</a>
+          </div>
+          <p class="muted" style="margin-top:16px">Join over <strong>600k architects</strong></p>
         </div>
+        <div>
+          <img src="https://www.showitbetter.co/wp-content/uploads/2024/10/hero-sample.jpg" alt="hero" style="width:100%;border-radius:10px;box-shadow:0 8px 30px rgba(15,23,42,0.08);">
+        </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-white">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12">About Me</h2>
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/3 mb-8 md:mb-0">
-                    <img src="https://placehold.co/400x400/e0e7ff/4f46e5?text=Akshil+Shah" alt="Akshil Shah" class="rounded-full shadow-lg mx-auto">
-                </div>
-                <div class="md:w-2/3 md:pl-12">
-                    <p class="text-lg mb-6">I bring a unique blend of technical expertise and creative problem-solving to every project. During my academic journey, I was captivated by the transformative potential of BIM technology in the construction industry. I am proficient in creating accurate and detailed 3D BIM models, clash detection, rendering, and quantity take-off using software like Revit, Navisworks, and Lumion.</p>
-                    <h3 class="text-2xl font-bold mb-4">Skills</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded">Revit Architecture</span>
-                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded">Revit Structure</span>
-                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded">Navisworks</span>
-                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded">Lumion</span>
-                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded">AutoCAD</span>
-                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded">Primavera</span>
-                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded">Dynamo</span>
-                    </div>
-                </div>
-            </div>
+    <section id="courses" class="section">
+      <div class="container">
+        <h2>Browse our courses</h2>
+        <div class="grid">
+          <article class="card">
+            <img src="https://www.showitbetter.co/wp-content/uploads/2024/10/animated-diagrams.jpg" alt="Animated Diagrams">
+            <h3>Animated Diagrams</h3>
+            <p class="muted">Transform your drawings into animated stories — 3 hours · 32 lessons · Intermediate</p>
+            <div style="margin-top:8px"><a class="btn" href="#">Enroll Now</a></div>
+          </article>
+
+          <article class="card">
+            <img src="https://www.showitbetter.co/wp-content/uploads/2024/10/site-plan.jpg" alt="Realistic Site Plan">
+            <h3>Realistic Site Plan</h3>
+            <p class="muted">Step-by-step site plan workflows — 2 hours · 25 lessons · Beginner</p>
+            <div style="margin-top:8px"><a class="btn" href="#">Enroll Now</a></div>
+          </article>
+
+          <article class="card">
+            <img src="https://www.showitbetter.co/wp-content/uploads/2024/10/master-sections.jpg" alt="Master Sections">
+            <h3>Master Sections</h3>
+            <p class="muted">Create professional section styles — 3 hours · 34 lessons</p>
+            <div style="margin-top:8px"><a class="btn" href="#">Enroll Now</a></div>
+          </article>
+
+          <article class="card">
+            <img src="https://www.showitbetter.co/wp-content/uploads/2024/10/indesign-boards.jpg" alt="Presentation Boards">
+            <h3>Presentation Boards with InDesign</h3>
+            <p class="muted">Combine images and text to tell powerful design stories — 4 hours · 40 lessons</p>
+            <div style="margin-top:8px"><a class="btn" href="#">Enroll Now</a></div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-20">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12">Selected Works</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition duration-300">
-                    <img src="https://placehold.co/600x400/dbeafe/4f46e5?text=Office+Building" alt="Office Building" class="w-full h-56 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">Office Building</h3>
-                        <p class="text-gray-700 mb-4">Crafted 3D Architecture and Structure models, floor plans, and detail drawings using Revit. Resolved clashes with Navisworks clash detection.</p>
-                        <a href="#" class="text-indigo-600 hover:text-indigo-800 font-semibold">View Details</a>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition duration-300">
-                    <img src="https://placehold.co/600x400/dbeafe/4f46e5?text=Residential+Apartment" alt="Residential Apartment" class="w-full h-56 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">Residential Apartment</h3>
-                        <p class="text-gray-700 mb-4">Managed the creation of 2BHK, 3BHK, and 4BHK Architecture and Structure models, alongside generating 3D floor plans and detail drawings using Revit.</p>
-                        <a href="#" class="text-indigo-600 hover:text-indigo-800 font-semibold">View Details</a>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition duration-300">
-                    <img src="https://placehold.co/600x400/dbeafe/4f46e5?text=Revit+Families" alt="Revit Families" class="w-full h-56 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">Revit Families</h3>
-                        <p class="text-gray-700 mb-4">Developed a Revit parametric family for a kitchen base cabinet with adjustable shelves and doors, including parameters for dimensions and door type.</p>
-                        <a href="#" class="text-indigo-600 hover:text-indigo-800 font-semibold">View Details</a>
-                    </div>
-                </div>
-            </div>
+    <section id="resources" class="section" style="padding-top:8px">
+      <div class="container">
+        <h2>Our Most Popular Resources</h2>
+        <div class="grid">
+          <div class="card">
+            <img src="https://www.showitbetter.co/wp-content/uploads/2024/10/interior-plants.jpg" alt="Interior Plants">
+            <h3>Interior Plants</h3>
+            <p class="muted">From $4.00 — 39 distinct interior plants — Download</p>
+          </div>
+          <div class="card">
+            <img src="https://www.showitbetter.co/wp-content/uploads/2024/10/graphic-trees.jpg" alt="Graphic Trees">
+            <h3>Graphic Sketchy Trees</h3>
+            <p class="muted">From $7.99 — 25 sketchy conceptual trees — Download</p>
+          </div>
+          <div class="card">
+            <img src="https://www.showitbetter.co/wp-content/uploads/2024/10/maximalist-home.jpg" alt="Maximalist Home">
+            <h3>Maximalist Home Top View</h3>
+            <p class="muted">From $14.99 — Furniture elements and details — Download</p>
+          </div>
+          <div class="card">
+            <img src="https://www.showitbetter.co/wp-content/uploads/2024/10/collage-collection.jpg" alt="Collage Collection">
+            <h3>Collage Collection</h3>
+            <p class="muted">From $60.00 — Eight collage packs — Download</p>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-white">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-4">Get In Touch</h2>
-            <p class="text-lg mb-8">I'm always open to discussing new projects or opportunities. Feel free to reach out!</p>
-            <div class="flex justify-center space-x-6">
-                <a href="mailto:akshilshah1205@gmail.com" class="text-indigo-600 hover:text-indigo-800 text-lg">
-                    <svg class="w-8 h-8 inline-block" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 5.5H2V18.5H22V5.5ZM20.5 7L12 12.5L3.5 7H20.5ZM3.5 17V8.2L12 13.5L20.5 8.2V17H3.5Z"/></svg>
-                    akshilshah1205@gmail.com
-                </a>
-                <a href="https://linkedin.com/in/akshilshah1205" target="_blank" class="text-indigo-600 hover:text-indigo-800 text-lg">
-                    <svg class="w-8 h-8 inline-block" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM8.5 18H5.5V8H8.5V18ZM7 6.5C5.9 6.5 5 5.6 5 4.5S5.9 2.5 7 2.5 9 3.4 9 4.5 8.1 6.5 7 6.5ZM18 18H15V13.4C15 12.6 14.4 12 13.7 12S12.3 12.6 12.3 13.4V18H9.3V8H12.3V9.4C12.8 8.5 13.9 8 15 8C16.7 8 18 9.3 18 11V18Z"/></svg>
-                    linkedin.com/in/akshilshah1205
-                </a>
+    <section id="team" class="section">
+      <div class="container">
+        <h2>Meet the team</h2>
+        <div class="team-list">
+          <div class="person">
+            <img class="avatar" src="https://www.showitbetter.co/wp-content/uploads/2024/10/steven.jpg" alt="Steven">
+            <div>
+              <strong>Steven Rubio</strong>
+              <div class="muted">Architect + Founder</div>
             </div>
+          </div>
+          <div class="person">
+            <img class="avatar" src="https://www.showitbetter.co/wp-content/uploads/2024/10/julieth.jpg" alt="Julieth">
+            <div>
+              <strong>Julieth Suarez</strong>
+              <div class="muted">Artist + Illustrator</div>
+            </div>
+          </div>
+          <div class="person">
+            <img class="avatar" src="https://www.showitbetter.co/wp-content/uploads/2024/10/sebastian.jpg" alt="Sebastian">
+            <div>
+              <strong>Sebastian Bustos</strong>
+              <div class="muted">Architect + Instructor</div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-6">
-        <div class="container mx-auto px-6 text-center">
-            <p>&copy; 2024 Akshil Shah. All Rights Reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    </script>
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+      <div>
+        <strong>Show it Better</strong>
+        <div class="muted">Established 2016 — Educating architects worldwide</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#" class="muted">Privacy</a>
+        <a href="#" class="muted">FAQs</a>
+        <span class="muted">© 2025 Show it Better</span>
+      </div>
+    </div>
+  </footer>
 
 </body>
 </html>
